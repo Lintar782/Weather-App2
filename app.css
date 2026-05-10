@@ -1,114 +1,195 @@
-/* Reset Dasar */
+/* Weather App - Professional Stylesheet
+   Supports: Desktop, Laptop, Tablet, Mobile
+*/
+
+/* 1. RESET & BASE STYLES */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
-    background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     padding: 20px;
+    color: #333;
 }
 
-/* Container Utama */
+/* 2. CARD CONTAINER (Glassmorphism) */
 .weather-card {
-    background: rgba(255, 255, 255, 0.9);
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     text-align: center;
+    transition: transform 0.3s ease;
 }
 
-/* Styling Input & Button */
+.weather-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 3. INPUT & BUTTON STYLING */
 #cityInput {
     width: 100%;
-    padding: 12px 15px;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    margin-bottom: 10px;
+    padding: 14px 20px;
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    background: #f7fafc;
+    font-size: 1rem;
     outline: none;
-    transition: border-color 0.3s;
+    transition: all 0.3s ease;
 }
 
 #cityInput:focus {
-    border-color: #9face6;
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
 }
 
 #btnSearch {
     width: 100%;
-    padding: 12px;
-    background-color: #667eea;
+    padding: 14px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    border-radius: 10px;
-    font-weight: bold;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
     margin-bottom: 20px;
 }
 
 #btnSearch:hover {
-    background-color: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    filter: brightness(1.1);
 }
 
-/* Hasil Cuaca */
+#btnSearch:active {
+    transform: translateY(0);
+}
+
+/* 4. WEATHER RESULT DISPLAY */
 #weatherResult {
-    margin-top: 20px;
-    padding: 20px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 #cityName {
-    font-size: 1.5rem;
-    color: #333;
-    margin-bottom: 5px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
 }
 
 #temperature {
-    font-size: 3rem;
-    font-weight: bold;
+    font-size: 4rem;
+    font-weight: 800;
     margin: 10px 0;
-    color: #444; /* Default color, akan diubah JS */
+    background: -webkit-linear-gradient(#333, #666);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 #condition {
     font-size: 1.1rem;
-    color: #666;
+    font-weight: 500;
+    color: #4a5568;
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 30px;
+    display: inline-block;
 }
 
-/* Loader */
+/* 5. LOADER (With Spinner) */
 #loader {
     margin-top: 20px;
     color: #667eea;
     font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
-/* State Helpers */
+#loader::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 6. UTILITIES */
 .hidden {
-    display: none;
+    display: none !important;
 }
 
-/* Style Tambahan untuk List History (Jika nanti kamu tampilkan di HTML) */
-.history-list {
-    margin-top: 20px;
-    text-align: left;
-    list-style: none;
+/* 7. RESPONSIVE QUERIES (Support Semua Perangkat) */
+
+/* Laptop & Desktop (Layar Luas) */
+@media (min-width: 1024px) {
+    .weather-card {
+        max-width: 450px;
+    }
 }
 
-.history-item {
-    background: #f0f0f0;
-    padding: 8px 12px;
-    margin-bottom: 5px;
-    border-radius: 5px;
-    font-size: 0.9rem;
-    color: #555;
+/* Tablet (Layar Sedang) */
+@media (max-width: 768px) {
+    .weather-card {
+        max-width: 90%;
+        padding: 30px;
+    }
+}
+
+/* Mobile (Handphone) */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .weather-card {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    #temperature {
+        font-size: 3rem; /* Menyesuaikan teks agar tidak overflow */
+    }
+
+    #cityInput, #btnSearch {
+        font-size: 16px; /* Mencegah auto-zoom di browser mobile */
+        padding: 12px;
+    }
 }

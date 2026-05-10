@@ -1,0 +1,114 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container Utama */
+.weather-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Styling Input & Button */
+#cityInput {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#cityInput:focus {
+    border-color: #9face6;
+}
+
+#btnSearch {
+    width: 100%;
+    padding: 12px;
+    background-color: #667eea;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 20px;
+}
+
+#btnSearch:hover {
+    background-color: #5a67d8;
+}
+
+/* Hasil Cuaca */
+#weatherResult {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+#cityName {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+#temperature {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #444; /* Default color, akan diubah JS */
+}
+
+#condition {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Loader */
+#loader {
+    margin-top: 20px;
+    color: #667eea;
+    font-weight: 500;
+}
+
+/* State Helpers */
+.hidden {
+    display: none;
+}
+
+/* Style Tambahan untuk List History (Jika nanti kamu tampilkan di HTML) */
+.history-list {
+    margin-top: 20px;
+    text-align: left;
+    list-style: none;
+}
+
+.history-item {
+    background: #f0f0f0;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #555;
+}
